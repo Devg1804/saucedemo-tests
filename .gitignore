@@ -1,3 +1,23 @@
+# Virtual environment
 .venv/
+
+# Python
 __pycache__/
+*.pyc
+
+# Test output
 .pytest_cache/
+test-results/
+playwright-report/
+
+# Secrets and local config
+.env
+
+# MD file 
+NEXT-STEPS.md
+
+# Editors and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
