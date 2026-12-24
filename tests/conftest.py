@@ -1,8 +1,9 @@
 import os
+import re
 
 import pytest
 from dotenv import load_dotenv
-from playwright.sync_api import Page
+from playwright.sync_api import Page, expect
 
 # Local runs: copy the values from the .env file into the environment.
 # CI runs: there is no .env file, so this line quietly does nothing and the
@@ -24,13 +25,10 @@ def _require_env(name: str) -> str:
 
 
 @pytest.fixture
-def logged_in_page(page: Page) -> Page:
-    """Return a page already logged in as the standard user."""
+def logged_in_page(page: Page, base_url: str) -> Page:
+    """Return a page that is already logged in, without using the login form."""
     user = _require_env("SAUCE_USER")
-    password = _require_env("SAUCE_PASSWORD")
-    page.goto("/")
-    page.get_by_placeholder("Username").fill(user)
-    page.get_by_placeholder("Password").fill(password)
-    page.get_by_role("button", name="Login").click()
+    page.context.add_cookies([{"name": "session-username", "value": user, "url": base_url}])
+    page.goto("/inventory.html")
+    expect(page).to_have_url(re.compile("inventory.html"))
     return page
-

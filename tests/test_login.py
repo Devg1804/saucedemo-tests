@@ -1,5 +1,6 @@
-import pytest
 import re
+
+import pytest
 from playwright.sync_api import Page, expect
 
 
@@ -11,16 +12,22 @@ def test_standard_user_can_log_in(logged_in_page: Page) -> None:
     expect(logged_in_page.get_by_text("Products")).to_be_visible()
 
 
-# def test_wrong_user_login(page: Page) -> None:
-#     """Login with incorrect username and password and verify error."""
+LOGIN_ERROR_CASES = [
+    pytest.param("locked_out_user", "secret_sauce", "locked out", id="locked-out-user"),
+    pytest.param("standard_user", "wrong", "do not match", id="wrong-password"),
+    pytest.param("", "secret_sauce", "Username is required", id="empty-username"),
+    pytest.param("standard_user", "", "Password is required", id="empty-password"),
+]
 
-#     page.goto("/")
 
-#     page.get_by_placeholder("Username").fill("wrong_user")
-#     page.get_by_placeholder("Password").fill("wrong_password")
+@pytest.mark.regression
+@pytest.mark.parametrize(("username", "password", "expected_error"), LOGIN_ERROR_CASES)
+def test_login_shows_error(page: Page, username: str, password: str, expected_error: str) -> None:
+    """Invalid logins stay on the login page and show the right error."""
+    page.goto("/")
+    page.get_by_placeholder("Username").fill(username)
+    page.get_by_placeholder("Password").fill(password)
+    page.get_by_role("button", name="Login").click()
 
-#     page.get_by_role("button", name="Login").click()
-
-#     error_message = page.get_by_role("heading", name="Epic sadface: Username and password do not match any user in this service")
-
-#     expect(error_message).to_be_visible()
+    expect(page.locator('[data-test="error"]')).to_contain_text(expected_error)
+    expect(page).not_to_have_url(re.compile("inventory.html"))
