@@ -12,6 +12,7 @@ playwright-report/
 
 # Secrets and local config
 .env
+.env.example
 
 # MD file 
 NEXT-STEPS.md
