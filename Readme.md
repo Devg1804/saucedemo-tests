@@ -1,0 +1,1 @@
+![tests](https://github.com/Devg1804/saucedemo-tests/actions/workflows/tests.yml/badge.svg)
