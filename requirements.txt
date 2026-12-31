@@ -8,8 +8,6 @@ certifi==2026.11.20
     # via requests
 charset-normalizer==3.5.3
     # via requests
-colorama==0.4.6
-    # via pytest
 execnet==2.1.2
     # via pytest-xdist
 greenlet==3.5.6
@@ -46,7 +44,7 @@ pytest-playwright==0.10.0
     # via -r requirements.in
 pytest-xdist==3.9.0
     # via -r requirements.in
-python-dotenv==1.2.4
+python-dotenv==1.2.5
     # via -r requirements.in
 python-slugify==9.2.1
     # via pytest-playwright
